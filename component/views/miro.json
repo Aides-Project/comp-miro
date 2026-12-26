@@ -4,11 +4,34 @@
   "accessibility": "@l10n:page.access",
   "emptyState": "@l10n:page.empty",
   "errorState": "@l10n:page.error",
-  "state": { "resource": "" },
+  "state": {
+    "resource": "", "boardVersion": "", "frame": "", "kind": "", "shape": "",
+    "text": "", "x": 0, "y": 0, "id": "", "version": "", "moves": []
+  },
   "actions": [
     {
       "id": "board", "operation": "board", "name": "@l10n:page.open",
       "input": { "resource": "$state.resource" }
+    },
+    {
+      "id": "create", "operation": "create", "name": "@l10n:page.create",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion", "frame": "$state.frame",
+        "kind": "$state.kind", "shape": "$state.shape", "text": "$state.text", "x": "$state.x", "y": "$state.y"
+      }
+    },
+    {
+      "id": "edit", "operation": "edit", "name": "@l10n:page.edit",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion",
+        "id": "$state.id", "version": "$state.version", "text": "$state.text"
+      }
+    },
+    {
+      "id": "move", "operation": "move", "name": "@l10n:page.move",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion", "moves": "$state.moves"
+      }
     }
   ],
   "layout": [
@@ -22,6 +45,13 @@
           "required": true, "action": "board"
         },
         { "type": "button", "title": "@l10n:page.open", "action": "board" }
+      ]
+    },
+    {
+      "type": "group", "title": "@l10n:page.canvas",
+      "children": [
+        { "type": "text", "text": "@l10n:page.arrange" },
+        { "type": "text", "text": "@l10n:page.review" }
       ]
     },
     { "type": "text", "text": "@l10n:page.recover" },

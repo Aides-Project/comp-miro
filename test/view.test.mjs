@@ -30,7 +30,7 @@ test('Only an explicit board read is available outside the native canvas', () =>
   assert.deepEqual(controls.filter(node => node.action).map(node => [node.type, node.action]),
     [['input', 'board'], ['button', 'board'], ['result', 'board']])
   for (const node of controls) {
-    assert.ok(['binding', 'form', 'text', 'input', 'button', 'result'].includes(node.type))
+    assert.ok(['binding', 'form', 'group', 'text', 'input', 'button', 'result'].includes(node.type))
     for (const key of ['source', 'documents', 'reference', 'createAction', 'target']) {
       assert.ok(!Object.hasOwn(node, key), key)
     }
@@ -66,4 +66,70 @@ test('Original links and object geometry come from the board result without an e
   assert.equal(visible.link, item.link)
   assert.equal(visible.title, item.title)
   assert.equal(visible.version, undefined)
+})
+
+test('The native canvas can submit only the fields on its approved operation', () => {
+  assert.deepEqual(view.actions.map(a => a.id), ['board', 'create', 'edit', 'move'])
+  const keys = new Set()
+  for (const { id, operation, input, name } of view.actions) {
+    const op = operations[operation]
+    assert.equal(id, operation)
+    assert.match(name, /^@l10n:page\./)
+    assert.deepEqual(op.availability, ['view'])
+    assert.deepEqual(Object.keys(input), op.input.required)
+    for (const key of op.input.required) {
+      keys.add(key)
+      const type = op.input.properties[key].type
+      const initial = { string: '', number: 0, array: [] }
+      assert.deepEqual(view.state[key], initial[type], key)
+    }
+    const accepted = fixtures.filter(row => row.operation === id && row.caller === 'view' && row.expect === 'accept')
+    assert.ok(accepted.some(row => row.output?.status === 'ok'))
+    for (const example of accepted) {
+      const state = { ...view.state, ...example.input, unrelated: 'no', token: 'synthetic' }
+      assert.deepEqual(parameters(actions[id], state), example.input)
+    }
+    if (id !== 'board') {
+      const { boardVersion, ...missingRevision } = accepted[0].input
+      assert.equal(boardVersion.length, 64)
+      assert.throws(() => parameters(actions[id], missingRevision), /boardVersion/)
+    }
+  }
+  assert.deepEqual(new Set(Object.keys(view.state)), keys)
+})
+
+test('An interrupted six-note move preserves item order and cannot replay from page defaults', () => {
+  const partial = fixtures.find(row => row.operation === 'move' && row.expect === 'accept' &&
+    row.output?.status === 'partial')
+  const selection = partial.input.moves
+  const state = { ...view.state, ...partial.input, text: 'private', title: 'local only' }
+  const submitted = parameters(actions.move, state)
+  assert.deepEqual(Object.keys(submitted), ['resource', 'boardVersion', 'moves'])
+  assert.deepEqual(submitted.moves.map(row => row.id), partial.output.items.map(row => row.id))
+  assert.deepEqual(submitted.moves, selection)
+  assert.deepEqual(parameters(actions.move, view.state), { resource: '', boardVersion: '', moves: [] })
+  assert.ok(!JSON.stringify(view).includes('$result.'))
+  assert.ok(!JSON.stringify(view).includes('$row.'))
+})
+
+test('Create uses the selected parent and numeric center while edit replaces text alone', () => {
+  const draft = {
+    resource: 'miro.120.Board=', boardVersion: 'c'.repeat(64), id: '12', version: 'd'.repeat(64),
+    frame: '31', kind: 'shape', shape: 'rhombus', x: -14.25, y: 0.5, text: 'A\n里程碑',
+    oldText: 'private', moves: [{ id: '13' }]
+  }
+  const { resource, boardVersion, id, version, frame, kind, shape, x, y, text } = draft
+  assert.deepEqual(parameters(actions.create, draft), { resource, boardVersion, frame, kind, shape, text, x, y })
+  assert.deepEqual(parameters(actions.edit, draft), { resource, boardVersion, id, version, text })
+})
+
+test('Visible labels, states and action names use message references instead of service values', () => {
+  for (const value of [view.title, view.accessibility, view.errorState, view.emptyState]) {
+    assert.match(value, /^@l10n:(page\.|view\.miro\.)/)
+  }
+  for (const node of controls) {
+    for (const key of ['title', 'text', 'accessibility']) {
+      if (key in node) assert.match(node[key], /^@l10n:page\./)
+    }
+  }
 })
