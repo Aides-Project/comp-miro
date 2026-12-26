@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "miro",
+  "name": "Miro",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Browse Miro boards and arrange sticky notes and shapes within their frames.",
+  "license": "MIT",
+  "keywords": [
+    "Miro",
+    "whiteboard",
+    "frame",
+    "sticky notes",
+    "layout",
+    "白板",
+    "画框",
+    "便签",
+    "排版"
+  ],
+  "connectors": [
+    {
+      "id": "miro",
+      "name": "Miro boards",
+      "entry": "connector/miro.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "miro",
+      "name": "Miro canvas",
+      "entry": "views/miro.json",
+      "requires": [
+        "connector:miro"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "miro",
+      "name": "Arrange Miro sticky notes",
+      "description": "Learn how to preview and approve a two-column layout in the Miro canvas. The Skill cannot read or change boards.",
+      "entry": "skills/miro/SKILL.md",
+      "aliases": [
+        "Miro layout guide",
+        "排列 Miro 便签"
+      ],
+      "examples": [
+        "How do I arrange six selected notes in two columns?",
+        "把选中的六张便签按两列排好。"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "miro",
+      "name": "Miro item count",
+      "entry": "widgets/miro.json",
+      "requires": [
+        "connector:miro"
+      ]
+    }
+  ]
+}
