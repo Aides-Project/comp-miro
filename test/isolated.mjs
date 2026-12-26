@@ -93,7 +93,10 @@ try {
       }
     }
     // The setup form needs the resource format before any page is enabled.
-    console.log(lang, 'resource hint delivered', installed.locales[lang]['connector.miro.resourceHint'] === names['connector.miro.resourceHint'])
+    const hint = installed.locales[lang]['connector.miro.resourceHint']
+    assert.equal(hint, names['connector.miro.resourceHint'])
+    assert.ok(hint.includes('miro.120.uXjVOabc123='))
+    console.log(lang, 'resource hint delivered', true)
     assert.equal(installed.locales[lang]['page.open'], undefined)
   }
   const consent = installed.connectors.miro.purposeUses
@@ -126,6 +129,8 @@ try {
     input: { resource: binding.resources[0] }, requestID: randomUUID(), timeZone: 'UTC', locale: 'en' }, true)
   assert.equal(unconnected, 403)
   await change('remove', { binding: view.id })
+  const removedPage = await api('page', scope, true)
+  assert.equal(removedPage, 403)
   const [closed] = (await catalog()).installations
   assert.notEqual(closed.localeStamp, enabled.localeStamp)
   assert.equal(closed.locales.en['page.open'], undefined)
@@ -150,7 +155,7 @@ try {
   const final = await catalog()
   assert.equal(final.installations.length, 0)
   assert.equal(final.bindings.length, 0)
-  console.log({ id: entry, incompatible, unknownAccount, unconnected, noCount, availability: auth.availability,
+  console.log({ id: entry, incompatible, unknownAccount, unconnected, noCount, removedPage, availability: auth.availability,
     guidance: !!manifest.skills?.length, uninstalled: true })
 } finally {
   if (child.exitCode === null && child.signalCode === null && child.pid) {
