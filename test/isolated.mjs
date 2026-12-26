@@ -67,7 +67,7 @@ try {
   await call('areas', { name: 'Synthetic planning', icon: 'book', id: area })
   const api = (action, fields, denied) =>
     call('components/manage', manageRequest(action, fields, hostRequirements), denied)
-  const catalog = () => api('catalog', { area })
+  const catalog = () => api('catalog', { area, localeCapability: 3 })
   const change = async (action, fields, denied) => api(action, { revision: (await catalog()).revision, ...fields }, denied)
   const initial = await catalog()
   const { workspaceID } = initial
@@ -82,6 +82,23 @@ try {
   const membership = { area, installation, generation, workspaceID }
   await change('join', membership)
   const entry = 'miro'
+  const [installed] = (await catalog()).installations
+  assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
+  for (const lang of installed.languages) {
+    const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
+    for (const group of ['connectors', 'views', 'widgets', 'skills']) {
+      for (const item of manifest[group] ?? []) {
+        const key = group.slice(0,-1) + '.' + item.id + '.name'
+        assert.equal(installed.locales[lang][key], names[key])
+      }
+    }
+    // The setup form needs the resource format before any page is enabled.
+    console.log(lang, 'resource hint delivered', installed.locales[lang]['connector.miro.resourceHint'] === names['connector.miro.resourceHint'])
+    assert.equal(installed.locales[lang]['page.open'], undefined)
+  }
+  const consent = installed.connectors.miro.purposeUses
+  assert.deepEqual(Object.keys(consent).sort(), ['board','count','create','edit','move'])
+  for (const uses of Object.values(consent)) assert.ok(uses.every(use => use === 'display'))
   const auth = await api('oauthProfiles', { workspaceID, installation, entry })
   assert.ok(['missingReview', 'untrustedComponent', 'unregistered'].includes(auth.availability), auth.availability)
   assert.ok(!auth.profiles.some(p => p.declaration === entry || p.origin === 'https://api.miro.com'))
@@ -98,6 +115,10 @@ try {
   await change('bind', { binding: { area, installation, kind: 'view', entry, enabled: true, connector: connector.id } })
   const view = (await catalog()).bindings.find(row => row.kind === 'view')
   const scope = { area, binding: view.id, version: view.version, presentationVersion: 4 }
+  const [enabled] = (await catalog()).installations
+  assert.notEqual(enabled.localeStamp, installed.localeStamp)
+  assert.equal(enabled.locales.en['page.open'], 'Open board')
+  assert.equal(enabled.locales['zh-Hans']['page.open'], '打开白板')
   const { page } = await api('page',scope)
   assert.deepEqual(page, JSON.parse(readFileSync(new URL('../component/views/miro.json',import.meta.url))))
   assert.equal(unknownAccount, 403)
@@ -105,6 +126,10 @@ try {
     input: { resource: binding.resources[0] }, requestID: randomUUID(), timeZone: 'UTC', locale: 'en' }, true)
   assert.equal(unconnected, 403)
   await change('remove', { binding: view.id })
+  const [closed] = (await catalog()).installations
+  assert.notEqual(closed.localeStamp, enabled.localeStamp)
+  assert.equal(closed.locales.en['page.open'], undefined)
+  assert.equal(closed.locales['zh-Hans']['page.open'], undefined)
   await change('remove', { binding: connector.id })
   if (manifest.skills?.length) {
     await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
