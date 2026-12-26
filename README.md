@@ -17,8 +17,10 @@ Open a Miro board, inspect its frames and arrange sticky notes or shapes. Previe
 
 1. In the intended Area, enable Miro. Connect the correct team and user through the workspace host. Choose display access and the operations you need. Start with board reading and enable counting if you want the widget.
 2. Add one authorized board per line using `miro.TEAM_ID.BOARD_ID`. Get the numeric team ID from your team administrator. Copy the [board ID](https://developers.miro.com/docs/miro-live-embed-with-a-direct-link) after `/app/board/`, keeping a trailing equals sign. For example, team `120` and board `uXjVOabc123=` give `miro.120.uXjVOabc123=`. Leave out slashes, URL parameters and tokens.
-3. In **Team and board**, choose a board and select **Open board**. Pick a frame, the top level or all frames. Use **Pan** to move the viewport and **Select** to draw a box around items. You can also check individual items under **Objects and connectors**. To use the widget, set its board resource and numeric frame ID. Use `canvas` for top-level objects. Open the widget heading to return to the board.
+3. In **Team and board**, choose a board and select **Open board**. Pick a frame, the top level or all frames. Use **Pan** to move the viewport and **Select** to draw a box around items. You can also check individual items under **Objects and connectors**. 
 4. If editing is available, request the separate editing grant and enable only the required actions. Choose **Add object** for a new note or shape. Select a single editable item to **Edit text**. Preview a change and choose **Review changes**. Verify the account, board, affected objects and destination. Collaborators may see changes or receive notifications. Approve only the intended change. Check the receipt and refresh before making another change.
+
+To add **Miro item count**, choose the same connection as the canvas. Enter the authorized board reference and the digits after # in the **Frame** menu, or use `canvas` for top-level objects. Keep private names out of widget labels. Zero indicates an empty selection only after a complete check. A dash means no value was returned. Open the widget heading to locate the frame, verify the proposed board and choose **Open board**.
 
 ## Examples
 

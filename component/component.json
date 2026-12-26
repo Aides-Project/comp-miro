@@ -49,5 +49,15 @@
         "把选中的六张便签按两列排好。"
       ]
     }
+  ],
+  "widgets": [
+    {
+      "id": "miro",
+      "name": "Miro item count",
+      "entry": "widgets/miro.json",
+      "requires": [
+        "connector:miro"
+      ]
+    }
   ]
 }

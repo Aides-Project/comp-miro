@@ -45,6 +45,22 @@
   "page.canvas": "Arrange objects in the Aides canvas",
   "page.arrange": "Choose a team, board and frame. Pan or zoom to the objects, then use Select or pick them individually. Two columns arranges up to eight objects within their own frames.",
   "page.review": "Check positions and overlaps before choosing Review changes. Changes require approval and may notify collaborators. After an interruption, refresh the board and check each object before selecting any remaining work.",
+  "widget.miro.name": "Miro item count",
+  "tile.access": "Miro item count for one frame or the top level. Open the heading to locate it on the board.",
+  "tile.scope": "Only direct items count. Connectors are excluded.",
+  "tile.error": "Couldn’t count items. Check your Miro connection, board access and frame ID, then reload.",
+  "tile.resource": "Authorized board",
+  "tile.resourceHint": "Use the board reference from your Miro connection. Keep the team ID and any trailing equals signs.",
+  "tile.frame": "Frame ID or canvas",
+  "tile.frameHint": "Enter the digits after # in the Frame menu, or enter canvas for top-level items.",
+  "tile.source": "Count Miro items",
+  "tile.items": "Miro items in selection",
+  "tile.checked": "Last checked",
+  "tile.retry": "Retry delay",
+  "tile.seconds": {
+    "one": "{count} second",
+    "other": "{count} seconds"
+  },
   "skill.miro.name": "Arrange Miro sticky notes",
   "skill.miro.description": "Learn how to preview and approve a two-column layout in the Miro canvas. The Skill cannot read or change boards."
 }
