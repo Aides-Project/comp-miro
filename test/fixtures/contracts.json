@@ -79,7 +79,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -117,7 +119,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -346,7 +350,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -387,7 +393,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -499,7 +507,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -537,7 +547,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -844,7 +856,9 @@
           "editable": true,
           "origin": "center",
           "relativeTo": "canvas_center",
-          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rotation": 0,
+          "locked": false
         }
       ],
       "asOf": "2026-12-26T01:12:00Z",
@@ -1386,5 +1400,322 @@
       ]
     },
     "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [
+        {
+          "id": "101",
+          "kind": "frame",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=101",
+          "title": "Plan",
+          "frame": "canvas",
+          "x": -520,
+          "y": 120,
+          "localX": -520,
+          "localY": 120,
+          "width": 900,
+          "height": 900,
+          "editable": false,
+          "origin": "center",
+          "relativeTo": "canvas_center",
+          "version": "0000000000000000000000000000000000000000000000000000000000000065",
+          "rotation": 0,
+          "locked": false
+        },
+        {
+          "id": "1",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=1",
+          "title": "Scope",
+          "frame": "101",
+          "x": -470,
+          "y": -210,
+          "localX": 500,
+          "localY": 120,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000001",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "2",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=2",
+          "title": "Sketch",
+          "frame": "101",
+          "x": -850,
+          "y": 80,
+          "localX": 120,
+          "localY": 410,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000002",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "3",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=3",
+          "title": "Test",
+          "frame": "101",
+          "x": -290,
+          "y": 370,
+          "localX": 680,
+          "localY": 700,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000003",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "102",
+          "kind": "frame",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=102",
+          "title": "Plan",
+          "frame": "canvas",
+          "x": 520,
+          "y": -140,
+          "localX": 520,
+          "localY": -140,
+          "width": 900,
+          "height": 900,
+          "editable": false,
+          "origin": "center",
+          "relativeTo": "canvas_center",
+          "version": "0000000000000000000000000000000000000000000000000000000000000066",
+          "rotation": 0,
+          "locked": false
+        },
+        {
+          "id": "4",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=4",
+          "title": "Compare",
+          "frame": "102",
+          "x": 570,
+          "y": -470,
+          "localX": 500,
+          "localY": 120,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000004",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "5",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=5",
+          "title": "Review",
+          "frame": "102",
+          "x": 190,
+          "y": -180,
+          "localX": 120,
+          "localY": 410,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000005",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "6",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=6",
+          "title": "Share",
+          "frame": "102",
+          "x": 750,
+          "y": 110,
+          "localX": 680,
+          "localY": 700,
+          "width": 200,
+          "height": 200,
+          "editable": true,
+          "origin": "center",
+          "relativeTo": "parent_top_left",
+          "version": "0000000000000000000000000000000000000000000000000000000000000006",
+          "rotation": 0,
+          "locked": false,
+          "color": "#FFF9B1"
+        },
+        {
+          "id": "200",
+          "kind": "shape",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=200",
+          "title": "Do not move",
+          "frame": "canvas",
+          "x": 0,
+          "y": 812,
+          "localX": 0,
+          "localY": 812,
+          "width": 200,
+          "height": 200,
+          "editable": false,
+          "origin": "center",
+          "relativeTo": "canvas_center",
+          "version": "00000000000000000000000000000000000000000000000000000000000000c8",
+          "rotation": 0,
+          "locked": true,
+          "shape": "rectangle"
+        },
+        {
+          "id": "300",
+          "kind": "connector",
+          "start": "2",
+          "end": "4",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=300",
+          "shape": "straight"
+        }
+      ],
+      "asOf": "2026-12-26T01:12:00Z",
+      "team": "120",
+      "board": "uXjVOabc123=",
+      "name": "Review",
+      "link": "https://miro.com/app/board/uXjVOabc123=/",
+      "boardVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "moves": [
+        {
+          "id": "1",
+          "version": "0000000000000000000000000000000000000000000000000000000000000001",
+          "frame": "101",
+          "fromX": -470,
+          "fromY": -210,
+          "x": -850,
+          "y": -210
+        },
+        {
+          "id": "2",
+          "version": "0000000000000000000000000000000000000000000000000000000000000002",
+          "frame": "101",
+          "fromX": -850,
+          "fromY": 80,
+          "x": -626,
+          "y": -210
+        },
+        {
+          "id": "3",
+          "version": "0000000000000000000000000000000000000000000000000000000000000003",
+          "frame": "101",
+          "fromX": -290,
+          "fromY": 370,
+          "x": -850,
+          "y": 14
+        },
+        {
+          "id": "4",
+          "version": "0000000000000000000000000000000000000000000000000000000000000004",
+          "frame": "102",
+          "fromX": 570,
+          "fromY": -470,
+          "x": 190,
+          "y": -470
+        },
+        {
+          "id": "5",
+          "version": "0000000000000000000000000000000000000000000000000000000000000005",
+          "frame": "102",
+          "fromX": 190,
+          "fromY": -180,
+          "x": 414,
+          "y": -470
+        },
+        {
+          "id": "6",
+          "version": "0000000000000000000000000000000000000000000000000000000000000006",
+          "frame": "102",
+          "fromX": 750,
+          "fromY": 110,
+          "x": 190,
+          "y": -246
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [
+        {
+          "id": "1",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=1",
+          "state": "moved"
+        },
+        {
+          "id": "2",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=2",
+          "state": "moved"
+        },
+        {
+          "id": "3",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=3",
+          "state": "moved"
+        },
+        {
+          "id": "4",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=4",
+          "state": "moved"
+        },
+        {
+          "id": "5",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=5",
+          "state": "moved"
+        },
+        {
+          "id": "6",
+          "kind": "sticky_note",
+          "link": "https://miro.com/app/board/uXjVOabc123=/?moveToWidget=6",
+          "state": "moved"
+        }
+      ],
+      "asOf": "2026-12-26T01:12:00Z",
+      "completed": 6
+    }
   }
 ]

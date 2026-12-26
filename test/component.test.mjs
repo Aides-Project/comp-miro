@@ -87,3 +87,36 @@ test('Six-note layout accounts for moved, failed and skipped items in request or
   assert.equal(new Set(input.moves.map(move => move.y)).size, 3)
   assert.ok(input.moves.every(move => move.frame === 'canvas' && !('text' in move)))
 })
+
+test('Two same-name frames keep distinct parents, centers and readbacks', () => {
+  const board = fixtures.find(row => row.operation === 'board' && row.output?.items.length === 10).output
+  const change = fixtures.find(row => row.operation === 'move' && row.output?.completed === 6)
+  const byID = new Map(board.items.map(row => [row.id, row]))
+  const moves = change.input.moves
+  assert.equal(change.input.boardVersion, board.boardVersion)
+  assert.equal(change.input.resource, board.resource)
+  assert.deepEqual(change.output.items.map(item => item.id), moves.map(item => item.id))
+  assert.equal(new Set(moves.map(item => item.id)).size, 6)
+  assert.equal(new Set(moves.map(item => item.frame)).size, 2)
+  for (const move of moves) {
+    const row = byID.get(move.id)
+    const parent = byID.get(move.frame)
+    assert.equal(row.kind, 'sticky_note')
+    assert.equal(row.frame, parent.id)
+    assert.equal(row.version, move.version)
+    assert.equal(row.origin, 'center')
+    assert.equal(row.relativeTo, 'parent_top_left')
+    assert.equal(row.rotation, 0)
+    assert.equal(row.editable, true)
+    assert.equal(row.locked, false)
+    for (const [axis, size, from, local] of [['x', 'width', 'fromX', 'localX'], ['y', 'height', 'fromY', 'localY']]) {
+      assert.equal(move[from], row[axis])
+      assert.equal(row[axis], parent[axis] - parent[size] / 2 + row[local])
+      assert.ok(Math.abs(move[axis] - parent[axis]) <= (parent[size] - row[size]) / 2)
+    }
+    assert.equal('text' in move, false)
+  }
+  for (const item of board.items.filter(item => item.kind !== 'sticky_note')) {
+    assert.ok(!moves.some(move => move.id === item.id))
+  }
+})
