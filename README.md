@@ -17,8 +17,8 @@ Open a Miro board, inspect its frames and arrange sticky notes or shapes. Previe
 
 1. In the intended Area, enable Miro. Connect the correct team and user through the workspace host. Choose display access and the operations you need. Start with board reading and enable counting if you want the widget.
 2. Add one authorized board per line using `miro.TEAM_ID.BOARD_ID`. Get the numeric team ID from your team administrator. Copy the [board ID](https://developers.miro.com/docs/miro-live-embed-with-a-direct-link) after `/app/board/`, keeping a trailing equals sign. For example, team `120` and board `uXjVOabc123=` give `miro.120.uXjVOabc123=`. Leave out slashes, URL parameters and tokens.
-3. Choose the board and select **Open board**. Use **Pan** to move the viewport and **Select** to draw a box around items. To use the widget, set its board resource and numeric frame ID. Use `canvas` for top-level objects. Open the widget heading to return to the board.
-4. If editing is available, request the separate editing grant and enable only the required actions. Preview a change and choose **Review changes**. Verify the account, board, affected objects and destination. Collaborators may see changes or receive notifications. Approve only the intended change. Check the receipt and refresh before making another change.
+3. In **Team and board**, choose a board and select **Open board**. Pick a frame, the top level or all frames. Use **Pan** to move the viewport and **Select** to draw a box around items. You can also check individual items under **Objects and connectors**. To use the widget, set its board resource and numeric frame ID. Use `canvas` for top-level objects. Open the widget heading to return to the board.
+4. If editing is available, request the separate editing grant and enable only the required actions. Choose **Add object** for a new note or shape. Select a single editable item to **Edit text**. Preview a change and choose **Review changes**. Verify the account, board, affected objects and destination. Collaborators may see changes or receive notifications. Approve only the intended change. Check the receipt and refresh before making another change.
 
 ## Examples
 
@@ -60,10 +60,11 @@ With compatible candidate tools, set AIDES_DEBUG_SERVER to the matching absolute
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/miro-1.0.0.zip
+node test/isolated.mjs dist/miro-1.0.0.zip
 node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/miro-1.0.0.zip
 ~~~
 
-Use the [connection and verification guide](CONNECTION.md) before any authorized sandbox run. Inspect normal, empty, error and denied previews in English and Simplified Chinese. Production requires a separate signed catalog and service review.
+The local ZIP has no Miro account. The test verifies that a stored board reference alone cannot read a board. Use the [connection and verification guide](CONNECTION.md) before any authorized sandbox run. Inspect normal, empty, error and denied previews in English and Simplified Chinese. Production requires a separate signed catalog and service review.
 
 ## Contributing
 
