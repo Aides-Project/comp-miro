@@ -44,7 +44,7 @@ To stop access, disable the relevant actions or remove the board in the Area. Di
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute cli/index.mts path from the [workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed local candidate tools for serviceGroups. Keep workflow pins unchanged until compatible tools are public and approved.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute cli/index.mts path from the [workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). The pinned CLI reports only service v1 for this package. Repeat with the reviewed candidate tools and verify that inspection also reports ecosystemServices v2 and serviceGroups v1 before testing installation. Keep workflow pins unchanged until compatible tools are public and approved.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

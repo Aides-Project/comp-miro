@@ -120,3 +120,28 @@ test('Two same-name frames keep distinct parents, centers and readbacks', () => 
     assert.ok(!moves.some(move => move.id === item.id))
   }
 })
+
+test('The same entry ID keeps separate labels, board hints and grants in both languages', async () => {
+  const localize = async tag =>
+    (await import('../component/locales/' + tag + '.json', { with: { type: 'json' } })).default
+  const en = await localize('en')
+  const zh = await localize('zh-Hans')
+  assert.deepEqual(new Set(Object.keys(en)), new Set(Object.keys(zh)))
+  assert.equal(en['component.name'], manifest.name)
+  assert.equal(en['component.description'], manifest.description)
+  for (const group of ['connectors', 'views', 'widgets', 'skills']) {
+    const [entry] = manifest[group]
+    const key = group.slice(0,-1) + '.miro.name'
+    assert.equal(entry.id, 'miro')
+    assert.equal(en[key], entry.name)
+    assert.ok(zh[key].trim())
+    assert.notEqual(zh[key], en[key])
+    if (['views', 'widgets'].includes(group)) assert.deepEqual(entry.requires, ['connector:miro'])
+  }
+  for (const dict of [en, zh]) {
+    const hint = dict['connector.miro.resourceHint']
+    assert.ok(hint.includes('miro.120.uXjVOabc123='))
+    assert.equal(new Set(['connector', 'view', 'widget', 'skill'].map(kind => dict[kind + '.miro.name'])).size, 4)
+    assert.match(dict['tile.seconds'].other, /\{count\}/)
+  }
+})

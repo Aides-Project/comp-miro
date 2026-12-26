@@ -44,7 +44,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)中 cli/index.mts 的绝对路径。再用已复核的本地候选工具验证 serviceGroups。兼容工具公开并通过审查前，保留现有工作流版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)中 cli/index.mts 的绝对路径。固定版工具检查本包时只报告 service v1。请再用已复核的本地候选工具检查，确认同时报告 ecosystemServices v2 和 serviceGroups v1 后再测试安装。兼容工具公开并通过审查前，保留现有工作流版本。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
