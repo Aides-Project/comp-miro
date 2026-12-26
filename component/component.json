@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "miro",
+  "name": "miro",
+  "version": "1.0.0",
+  "minAidesVersion": "0.5.0",
+  "description": "Browse Miro boards and arrange notes and shapes.",
+  "license": "MIT",
+  "skills": [
+    {
+      "id": "example",
+      "name": "Edit prose",
+      "entry": "skills/example/SKILL.md"
+    }
+  ]
+}
