@@ -104,7 +104,7 @@ try {
   assert.ok(!auth.profiles.some(p => p.declaration === entry || p.origin === 'https://api.miro.com'))
   assert.equal(auth.manualScopes?.length ?? 0, 0)
   const binding = { area, installation, kind: 'connector', entry, enabled: true,
-    operations: ['board'], resources: ['miro.120.uXjVOabc123='], dataPurposes: ['display'] }
+    operations: ['board', 'count'], resources: ['miro.120.uXjVOabc123='], dataPurposes: ['display'] }
   const unknownAccount = await change('bind', { binding: { ...binding, connection: randomUUID().toUpperCase() } }, true)
   assert.equal((await catalog()).bindings.length, 0)
   // The host can retain settings before connecting. Saving them must never grant service access.
@@ -130,17 +130,27 @@ try {
   assert.notEqual(closed.localeStamp, enabled.localeStamp)
   assert.equal(closed.locales.en['page.open'], undefined)
   assert.equal(closed.locales['zh-Hans']['page.open'], undefined)
+  const configuration = { resource: binding.resources[0], frame: '101' }
+  await change('bind', { binding: { area, installation, kind: 'widget', entry, enabled: true,
+    connector: connector.id, configuration } })
+  const widget = (await catalog()).bindings.find(row => row.kind === 'widget')
+  const widgetScope = { area, binding: widget.id, version: widget.version, presentationVersion: 4 }
+  const counter = await api('page', widgetScope)
+  assert.deepEqual(counter.page, JSON.parse(readFileSync(new URL('../component/widgets/miro.json',import.meta.url))))
+  const noCount = await api('invoke', { ...widgetScope, operation: 'count', source: 'count', readOnly: true,
+    input: configuration, requestID: randomUUID(), timeZone: 'UTC', locale: 'zh-Hans' }, true)
+  assert.equal(noCount, 403)
+  await change('remove', { binding: widget.id })
   await change('remove', { binding: connector.id })
-  if (manifest.skills?.length) {
-    await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
-    assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
-  }
+  assert.deepEqual(manifest.skills.map(skill => skill.id), [entry])
+  await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
   assert.equal(final.installations.length, 0)
   assert.equal(final.bindings.length, 0)
-  console.log({ id: entry, incompatible, unknownAccount, unconnected, availability: auth.availability,
+  console.log({ id: entry, incompatible, unknownAccount, unconnected, noCount, availability: auth.availability,
     guidance: !!manifest.skills?.length, uninstalled: true })
 } finally {
   if (child.exitCode === null && child.signalCode === null && child.pid) {
