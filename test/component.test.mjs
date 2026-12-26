@@ -75,3 +75,15 @@ test('Contracts exercise every caller, denial and output boundary', () => {
     assert.ok(rows.some(row => row.expect === 'deny' && row.input.url), id + ' URL rejection')
   }
 })
+
+test('Six-note layout accounts for moved, failed and skipped items in request order', () => {
+  const { input, output } = fixtures.find(row =>
+    row.operation === 'move' && row.expect === 'accept' && row.output?.status === 'partial'
+  )
+  assert.deepEqual(output.items.map(item => item.id), input.moves.map(move => move.id))
+  assert.deepEqual(output.items.map(item => item.state), ['moved', 'moved', 'failed', 'skipped', 'skipped', 'skipped'])
+  assert.equal(output.completed, 2)
+  assert.equal(new Set(input.moves.map(move => move.x)).size, 2)
+  assert.equal(new Set(input.moves.map(move => move.y)).size, 3)
+  assert.ok(input.moves.every(move => move.frame === 'canvas' && !('text' in move)))
+})
