@@ -4,7 +4,7 @@
 
 ## Overview
 
-Open a Miro board, inspect its frames and arrange sticky notes or shapes. Preview every change in the native canvas. The component is a local development build. Live access needs a reviewed Miro connection, which this package cannot activate.
+Open a Miro board, inspect its frames and arrange sticky notes or shapes. Preview every change in the native canvas. Live access needs a reviewed Miro connection, which this package cannot activate.
 
 ## Features
 
@@ -44,7 +44,7 @@ To stop access, disable the relevant actions or remove the board in the Area. Di
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute cli/index.mts path from the [workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). The pinned CLI reports only service v1 for this package. Repeat with the reviewed candidate tools and verify that inspection also reports ecosystemServices v2 and serviceGroups v1 before testing installation. Keep workflow pins unchanged until compatible tools are public and approved.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -58,7 +58,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/miro-1.0.0.zip dist/miro-1.0.0.zip.sha256
 ~~~
 
-With compatible candidate tools, set AIDES_DEBUG_SERVER to the matching absolute debug AidesServer executable. Check capability negotiation and the offline installation lifecycle in a disposable workspace.
+Set AIDES_DEBUG_SERVER to the matching absolute debug AidesServer executable. Check capability negotiation and the offline installation lifecycle in a disposable workspace.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/miro-1.0.0.zip

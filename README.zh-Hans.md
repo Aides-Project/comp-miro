@@ -4,7 +4,7 @@
 
 ## 概述 {#overview}
 
-打开 Miro 白板，查看画框，在原生画布上排列便签或图形。每处修改都可以先预览。当前是本地开发版，连接真实服务需要经过审核的 Miro 授权配置，安装组件不会开通服务。
+打开 Miro 白板，查看画框，在原生画布上排列便签或图形。每处修改都可以先预览。连接真实服务需要经过审核的 Miro 授权配置，安装组件不会开通服务。
 
 ## 功能 {#features}
 
@@ -44,7 +44,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)中 cli/index.mts 的绝对路径。固定版工具检查本包时只报告 service v1。请再用已复核的本地候选工具检查，确认同时报告 ecosystemServices v2 和 serviceGroups v1 后再测试安装。兼容工具公开并通过审查前，保留现有工作流版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -58,7 +58,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/miro-1.0.0.zip dist/miro-1.0.0.zip.sha256
 ~~~
 
-使用兼容的候选工具，将 AIDES_DEBUG_SERVER 设为对应的调试版 AidesServer 可执行文件绝对路径。在一次性工作区中检查能力协商和离线安装、卸载流程。
+将 AIDES_DEBUG_SERVER 设为对应的调试版 AidesServer 可执行文件绝对路径。在一次性工作区中检查能力协商和离线安装、卸载流程。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/miro-1.0.0.zip
