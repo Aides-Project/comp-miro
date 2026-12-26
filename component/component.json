@@ -33,5 +33,21 @@
         "connector:miro"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "miro",
+      "name": "Arrange Miro sticky notes",
+      "description": "Learn how to preview and approve a two-column layout in the Miro canvas. The Skill cannot read or change boards.",
+      "entry": "skills/miro/SKILL.md",
+      "aliases": [
+        "Miro layout guide",
+        "排列 Miro 便签"
+      ],
+      "examples": [
+        "How do I arrange six selected notes in two columns?",
+        "把选中的六张便签按两列排好。"
+      ]
+    }
   ]
 }

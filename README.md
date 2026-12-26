@@ -22,9 +22,9 @@ Open a Miro board, inspect its frames and arrange sticky notes or shapes. Previe
 
 ## Examples
 
-Ask “How do I arrange six selected notes in two columns?” The Skill explains the steps. Keep the selection in the canvas and keep board details out of chat. Select six editable notes, choose **Two columns** and compare the preview with their current positions. Check the items outside the selection and the edges of each frame. Cancel if the layout overlaps or does not fit.
+Ask “How do I arrange six selected notes in two columns?” The **Arrange Miro sticky notes** Skill can explain the steps without a Miro connection. It cannot see your selection, approve changes or verify results. Keep the selection in the canvas and keep board details out of chat. Select six editable notes, choose **Two columns** and compare the preview with their current positions. Check the items outside the selection and the edges of each frame. Cancel if the layout overlaps or does not fit.
 
-Moves run in sequence. If the third move fails, the first two may already be visible to collaborators. Check each receipt and select **Refresh board**. Verify uncertain results directly in Miro. Exclude completed items, resolve locks or conflicts and approve a new preview only for the remaining changes. Repeat this check after a timeout or lost receipt, including when adding a note.
+Moves run in sequence. If the third move fails, the first two may already be visible to collaborators. Check each receipt and select **Refresh board**. Verify uncertain results directly in Miro. Exclude completed items, resolve locks or conflicts and approve a new preview only for the remaining changes. If only one note remains, use **Move by…** and check its destination. Repeat this check after a timeout or lost receipt, including when adding a note.
 
 ## Requirements
 
