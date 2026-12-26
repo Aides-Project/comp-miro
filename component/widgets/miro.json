@@ -1,0 +1,59 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.miro.name",
+  "accessibility": "@l10n:tile.access",
+  "emptyState": "@l10n:tile.scope",
+  "errorState": "@l10n:tile.error",
+  "target": "miro",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string", "format": "resource", "minLength": 1, "maxLength": 96,
+        "title": "@l10n:tile.resource", "description": "@l10n:tile.resourceHint"
+      },
+      "frame": {
+        "type": "string", "minLength": 1, "maxLength": 24,
+        "title": "@l10n:tile.frame", "description": "@l10n:tile.frameHint"
+      }
+    },
+    "required": ["resource", "frame"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "count", "operation": "count", "name": "@l10n:tile.source",
+      "input": { "resource": "$state.resource", "frame": "$state.frame" }
+    }
+  ],
+  "layout": [
+    {
+      "type": "stat", "title": "@l10n:tile.items", "source": "count", "fields": ["count"],
+      "columns": { "count": { "label": "@l10n:tile.items", "format": "decimal", "scale": 0 } }
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.checked" },
+        {
+          "type": "text", "source": "count", "fields": ["asOf"],
+          "columns": { "asOf": { "label": "@l10n:tile.checked", "format": "dateTime", "timeZone": "local" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.retry" },
+        {
+          "type": "text", "source": "count", "fields": ["retryAfter"],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:tile.retry", "format": "decimal", "scale": 0, "unit": "@l10n:tile.seconds"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
