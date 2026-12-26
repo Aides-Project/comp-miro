@@ -6,12 +6,32 @@
   "minAidesVersion": "0.8.3",
   "description": "Browse Miro boards and arrange sticky notes and shapes within their frames.",
   "license": "MIT",
-  "keywords": ["Miro", "whiteboard", "frame", "sticky notes", "layout", "白板", "画框", "便签", "排版"],
+  "keywords": [
+    "Miro",
+    "whiteboard",
+    "frame",
+    "sticky notes",
+    "layout",
+    "白板",
+    "画框",
+    "便签",
+    "排版"
+  ],
   "connectors": [
     {
       "id": "miro",
       "name": "Miro boards",
       "entry": "connector/miro.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "miro",
+      "name": "Miro canvas",
+      "entry": "views/miro.json",
+      "requires": [
+        "connector:miro"
+      ]
     }
   ]
 }
