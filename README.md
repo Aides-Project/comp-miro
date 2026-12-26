@@ -1,82 +1,77 @@
-# Writing
+# Miro for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Open a Miro board, inspect its frames and arrange sticky notes or shapes. Preview every change in the native canvas. Live access needs a reviewed Miro connection, which this package cannot activate.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Pan, zoom and select on a board. Inspect frames, sticky notes, shapes and connections between visible objects. A partial board is read-only.
+- Add a square sticky note, rectangle, circle, triangle or diamond. Replace an item's text with plain text, up to 1,000 UTF-8 bytes. Replacing text removes its formatting.
+- Reposition one to eight editable items or arrange them in two columns within each original frame. Review old and proposed positions and check for overlaps. A move preserves text, sizes and parent frames.
+- Count direct children of a selected frame or top-level canvas in a read-only widget. The count excludes connectors and may include item types the canvas does not draw. Check the timestamp and status before relying on the total.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. In the intended Area, enable Miro. Connect the correct team and user through the workspace host. Choose display access and the operations you need. Start with board reading and enable counting if you want the widget.
+2. Add one authorized board per line using `miro.TEAM_ID.BOARD_ID`. Get the numeric team ID from your team administrator. Copy the [board ID](https://developers.miro.com/docs/miro-live-embed-with-a-direct-link) after `/app/board/`, keeping a trailing equals sign. For example, team `120` and board `uXjVOabc123=` give `miro.120.uXjVOabc123=`. Leave out slashes, URL parameters and tokens.
+3. In **Team and board**, choose a board and select **Open board**. Pick a frame, the top level or all frames. Use **Pan** to move the viewport and **Select** to draw a box around items. You can also check individual items under **Objects and connectors**.
+4. If editing is available, request the separate editing grant and enable only the required actions. Choose **Add object** for a new note or shape. Select a single editable item to **Edit text**. Preview a change and choose **Review changes**. Verify the account, board, affected objects and destination. Collaborators may see changes or receive notifications. Approve only the intended change. Check the receipt and refresh before making another change.
+
+To add **Miro item count**, choose the same connection as the canvas. Enter the authorized board reference and the digits after # in the **Frame** menu, or use `canvas` for top-level objects. Keep private names out of widget labels. Zero indicates an empty selection only after a complete check. A dash means no value was returned. Open the widget heading to locate the frame, verify the proposed board and choose **Open board**.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Ask “How do I arrange six selected notes in two columns?” The **Arrange Miro sticky notes** Skill can explain the steps without a Miro connection. It cannot see your selection, approve changes or verify results. Keep the selection in the canvas and keep board details out of chat. Select six editable notes, choose **Two columns** and compare the preview with their current positions. Check the items outside the selection and the edges of each frame. Cancel if the layout overlaps or does not fit.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+Moves run in sequence. If the third move fails, the first two may already be visible to collaborators. Check each receipt and select **Refresh board**. Verify uncertain results directly in Miro. Exclude completed items, resolve locks or conflicts and approve a new preview only for the remaining changes. If only one note remains, use **Move by…** and check its destination. Repeat this check after a timeout or lost receipt, including when adding a note.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with presentation v4, the Miro canvas and service adapter, and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. The [board scopes](https://developers.miro.com/reference/scopes) are available on all plans. You need network access, a Miro account, team approval where required and access to each chosen board. The component makes no purchases.
+
+If no reviewed sign-in is available, ask the workspace administrator to check registration. A missing editor registration leaves editing unavailable. Never paste a token. If disconnected, check the account and board permissions, reconnect and reselect the resources. For a rate limit, wait the indicated interval. Refresh a partial board after edits settle. Very large boards can exceed the retrieval limit. Review omitted items directly in Miro.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+The host uses a reviewed [OAuth connection](https://developers.miro.com/docs/getting-started-with-oauth) for the selected team and user. Reading requires `boards:read`. Editing requires a separate registration with both `boards:read` and `boards:write` for verification. Each change requires approval. Miro receives requests for the board, item IDs and approved changes. The component offers no deletion, access management or automatic retries. Concurrent edits remain possible between the version check and a write.
+
+Board data and derived counts are for native display only. The Skill has no board operations. There is no model access, forwarding to other services, background automation, indexing, vector search or component dataset for board content. The [Miro developer terms](https://miro.com/legal/developer-terms-of-use/) apply.
+
+To stop access, disable the relevant actions or remove the board in the Area. Disconnect the account and check revocation in Miro, especially after an interrupted disconnect. Remove the connected app in Miro if necessary. Uninstalling the component leaves the board and completed edits in Miro. Recheck account, resources and disabled actions on reinstall or upgrade.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/miro-1.0.0.zip dist/miro-1.0.0.zip.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Set AIDES_DEBUG_SERVER to the matching absolute debug AidesServer executable. Check capability negotiation and the offline installation lifecycle in a disposable workspace.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/miro-1.0.0.zip
+node test/isolated.mjs dist/miro-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/miro-1.0.0.zip
+~~~
+
+The local ZIP has no Miro account. The test verifies that a stored board reference alone cannot read a board. Use the [connection and verification guide](CONNECTION.md) before any authorized sandbox run. Inspect normal, empty, error and denied previews in English and Simplified Chinese. Production requires a separate signed catalog and service review.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md). Use synthetic data. Update both languages, tests and the [changelog](CHANGELOG.md) together.
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE) covers this package. Miro boards and their contents retain their own rights.

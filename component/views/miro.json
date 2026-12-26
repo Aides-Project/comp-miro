@@ -1,0 +1,87 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.miro.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "", "boardVersion": "", "frame": "", "kind": "", "shape": "",
+    "text": "", "x": 0, "y": 0, "id": "", "version": "", "moves": []
+  },
+  "actions": [
+    {
+      "id": "board", "operation": "board", "name": "@l10n:page.open",
+      "input": { "resource": "$state.resource" }
+    },
+    {
+      "id": "create", "operation": "create", "name": "@l10n:page.create",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion", "frame": "$state.frame",
+        "kind": "$state.kind", "shape": "$state.shape", "text": "$state.text", "x": "$state.x", "y": "$state.y"
+      }
+    },
+    {
+      "id": "edit", "operation": "edit", "name": "@l10n:page.edit",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion",
+        "id": "$state.id", "version": "$state.version", "text": "$state.text"
+      }
+    },
+    {
+      "id": "move", "operation": "move", "name": "@l10n:page.move",
+      "input": {
+        "resource": "$state.resource", "boardVersion": "$state.boardVersion", "moves": "$state.moves"
+      }
+    }
+  ],
+  "layout": [
+    { "type": "binding", "title": "@l10n:page.connection" },
+    {
+      "type": "form", "title": "@l10n:page.read",
+      "children": [
+        { "type": "text", "text": "@l10n:page.resourceHint" },
+        {
+          "type": "input", "id": "resource", "title": "@l10n:page.resource",
+          "required": true, "action": "board"
+        },
+        { "type": "button", "title": "@l10n:page.open", "action": "board" }
+      ]
+    },
+    {
+      "type": "group", "title": "@l10n:page.canvas",
+      "children": [
+        { "type": "text", "text": "@l10n:page.arrange" },
+        { "type": "text", "text": "@l10n:page.review" }
+      ]
+    },
+    { "type": "text", "text": "@l10n:page.recover" },
+    {
+      "type": "result", "title": "@l10n:page.items", "action": "board", "itemsKey": "items",
+      "fields": [
+        "title", "kind", "id", "frame", "shape", "locked", "editable", "start", "end",
+        "x", "y", "width", "height", "origin", "relativeTo", "localX", "localY", "rotation", "link"
+      ],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "kind": { "label": "@l10n:page.kind" },
+        "id": { "label": "@l10n:page.id" },
+        "frame": { "label": "@l10n:page.frame" },
+        "shape": { "label": "@l10n:page.shape" },
+        "locked": { "label": "@l10n:page.locked" },
+        "editable": { "label": "@l10n:page.editable" },
+        "start": { "label": "@l10n:page.start" },
+        "end": { "label": "@l10n:page.end" },
+        "x": { "label": "@l10n:page.x", "format": "decimal", "scale": 2 },
+        "y": { "label": "@l10n:page.y", "format": "decimal", "scale": 2 },
+        "width": { "label": "@l10n:page.width", "format": "decimal", "scale": 2 },
+        "height": { "label": "@l10n:page.height", "format": "decimal", "scale": 2 },
+        "origin": { "label": "@l10n:page.origin" },
+        "relativeTo": { "label": "@l10n:page.relativeTo" },
+        "localX": { "label": "@l10n:page.localX", "format": "decimal", "scale": 2 },
+        "localY": { "label": "@l10n:page.localY", "format": "decimal", "scale": 2 },
+        "rotation": { "label": "@l10n:page.rotation", "format": "decimal", "scale": 2 },
+        "link": { "label": "@l10n:page.link" }
+      }
+    }
+  ]
+}
