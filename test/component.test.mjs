@@ -1,11 +1,77 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import manifest from '../component/component.json' with {type:'json'}
+import manifest from '../component/component.json' with { type: 'json' }
+import connector from '../component/connector/miro.json' with { type: 'json' }
+import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
-test('Starter keeps supplied facts and asks for missing input', () => {
+const actions = { board: 'read', count: 'read', create: 'create', edit: 'update', move: 'update' }
+const operations = Object.fromEntries(connector.operations.map(row => [row.id, row]))
+
+test('A single reviewed host service owns each scoped request', () => {
   assert.equal(manifest.id, 'miro')
-  const skill=readFileSync(new URL('../component/skills/example/SKILL.md',import.meta.url),'utf8')
-  assert.match(skill, /names and numbers intact/)
-  assert.match(skill, /missing, ask/)
+  assert.equal(manifest.version, '1.0.0')
+  assert.equal(manifest.schemaVersion, 1)
+  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.deepEqual(manifest.connectors, [{ id: 'miro', name: 'Miro boards', entry: 'connector/miro.json' }])
+  assert.deepEqual(connector.connections, [{ id: 'miro', origin: 'https://api.miro.com' }])
+  assert.deepEqual(connector.resources, [{ id: 'board', type: 'resource' }])
+  assert.equal(connector.datasets, undefined)
+  assert.deepEqual(connector.operations.map(op => op.id), Object.keys(actions))
+  for (const [id, action] of Object.entries(actions)) {
+    const op = operations[id]
+    assert.deepEqual(op.execution, { adapter: 'host', version: 1, capability: 'service', action, profile: { id: 'miro' } })
+    assert.deepEqual(op.effects, [action, 'outbound'])
+    assert.deepEqual(op.availability, id === 'count' ? ['view', 'widget'] : ['view'])
+    assert.equal(op.connection, 'miro')
+    assert.deepEqual(op.resources, ['board'])
+    assert.equal(op.input.properties.resource.format, 'resource')
+    assert.ok(op.input.required.includes('resource'))
+    for (const schema of [op.input, op.output, op.output.properties.items.items]) {
+      assert.equal(schema.additionalProperties, false)
+    }
+    assert.deepEqual(op.input.required, Object.keys(op.input.properties))
+  }
+})
+
+test('A count cannot include board rows, titles, original links or version fields', () => {
+  const { input, output } = operations.count
+  assert.deepEqual(input.required, ['resource', 'frame'])
+  assert.deepEqual(new Set(Object.keys(output.properties)),
+    new Set(['resource', 'frame', 'count', 'status', 'asOf', 'items', 'retryAfter']))
+  assert.equal(output.properties.items.maxItems, 0)
+  assert.equal(output.properties.count.minimum, 0)
+})
+
+test('Changes use a complete board revision and disjoint text and geometry payloads', () => {
+  for (const op of [operations.create, operations.edit, operations.move]) {
+    assert.equal(op.input.properties.boardVersion.minLength, 64)
+    assert.equal(op.input.properties.boardVersion.maxLength, 64)
+    assert.ok(op.input.required.includes('boardVersion'))
+  }
+  assert.deepEqual(operations.create.input.required, ['resource', 'boardVersion', 'frame', 'kind', 'shape', 'text', 'x', 'y'])
+  assert.deepEqual(operations.edit.input.required, ['resource', 'boardVersion', 'id', 'version', 'text'])
+  assert.deepEqual(operations.move.input.required, ['resource', 'boardVersion', 'moves'])
+  const moves = operations.move.input.properties.moves
+  assert.equal(moves.minItems, 1)
+  assert.equal(moves.maxItems, 8)
+  assert.equal(moves.items.additionalProperties, false)
+  assert.deepEqual(moves.items.required, ['id', 'version', 'frame', 'fromX', 'fromY', 'x', 'y'])
+  assert.deepEqual(Object.keys(moves.items.properties), moves.items.required)
+  for (const key of ['fromX', 'fromY', 'x', 'y']) {
+    assert.deepEqual(moves.items.properties[key], { type: 'number', minimum: -1000000, maximum: 1000000 })
+  }
+})
+
+test('Contracts exercise every caller, denial and output boundary', () => {
+  for (const { id, availability } of connector.operations) {
+    const rows = fixtures.filter(row => row.operation === id && row.connector === 'miro')
+    for (const caller of ['view', 'widget', 'agent', 'automation']) {
+      const expect = availability.includes(caller) ? 'accept' : 'deny'
+      assert.ok(rows.some(row => row.caller === caller && row.expect === expect), id + ' for ' + caller)
+    }
+    for (const expect of ['accept', 'deny']) {
+      assert.ok(rows.some(row => row.output && row.expect === expect), id + ' output ' + expect)
+    }
+    assert.ok(rows.some(row => row.expect === 'deny' && row.input.url), id + ' URL rejection')
+  }
 })

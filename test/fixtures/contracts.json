@@ -1,0 +1,590 @@
+[
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "widget",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "automation",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "agent",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "board",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123="
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z",
+      "email": "test@example.invalid"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "widget",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "automation",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "agent",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "frame": "123"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z",
+      "email": "test@example.invalid"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "automation",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20,
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frame": "canvas",
+      "kind": "sticky_note",
+      "shape": "square",
+      "text": "Review",
+      "x": 10,
+      "y": 20
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z",
+      "email": "test@example.invalid"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "widget",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "automation",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "1",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Review"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z",
+      "email": "test@example.invalid"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "widget",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "automation",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "agent",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ],
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z"
+    }
+  },
+  {
+    "connector": "miro",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "miro.120.uXjVOabc123=",
+      "boardVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "moves": [
+        {
+          "id": "1",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frame": "canvas",
+          "fromX": 10,
+          "fromY": 20,
+          "x": 50,
+          "y": 60
+        }
+      ]
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "miro.120.uXjVOabc123=",
+      "items": [],
+      "asOf": "2026-12-26T01:12:00Z",
+      "email": "test@example.invalid"
+    }
+  }
+]

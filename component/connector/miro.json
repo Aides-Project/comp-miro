@@ -1,0 +1,1266 @@
+{
+  "connections": [
+    {
+      "id": "miro",
+      "origin": "https://api.miro.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "board",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "board",
+      "name": "Open Miro board",
+      "aliases": [
+        "打开 Miro 白板"
+      ],
+      "description": "View frames, shapes, sticky notes and connectors on this board.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "shape",
+                    "sticky_note",
+                    "frame",
+                    "connector"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2000
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "frame": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localX": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localY": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "center"
+                  ]
+                },
+                "relativeTo": {
+                  "type": "string",
+                  "enum": [
+                    "canvas_center",
+                    "parent_top_left"
+                  ]
+                },
+                "shape": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 7
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "moved",
+                    "failed",
+                    "unknown",
+                    "skipped",
+                    "conflict"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 66
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1000
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "resource",
+          "status",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "miro",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "miro"
+        }
+      }
+    },
+    {
+      "id": "count",
+      "name": "Count items in a Miro frame",
+      "aliases": [
+        "统计 Miro 画框对象"
+      ],
+      "description": "Count direct child items of one frame or the canvas.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "frame"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 0
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "resource",
+          "status",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "miro",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "miro"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Add a note or shape",
+      "aliases": [
+        "添加便签或图形"
+      ],
+      "description": "Add one plain-text item to the selected frame or canvas. Board collaborators may see changes and receive notifications. Changes are not atomic. Check the board before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sticky_note",
+              "shape"
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "square",
+              "rectangle",
+              "circle",
+              "triangle",
+              "rhombus"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "resource",
+          "boardVersion",
+          "frame",
+          "kind",
+          "shape",
+          "text",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "shape",
+                    "sticky_note",
+                    "frame",
+                    "connector"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2000
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "frame": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localX": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localY": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "center"
+                  ]
+                },
+                "relativeTo": {
+                  "type": "string",
+                  "enum": [
+                    "canvas_center",
+                    "parent_top_left"
+                  ]
+                },
+                "shape": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 7
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "moved",
+                    "failed",
+                    "unknown",
+                    "skipped",
+                    "conflict"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 66
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1000
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "resource",
+          "status",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "miro",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "miro"
+        }
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Replace item text",
+      "aliases": [
+        "替换对象文字"
+      ],
+      "description": "Replace the selected item’s entire text with plain text. Formatting will be lost. Board collaborators may see changes and receive notifications. Changes are not atomic. Check the board before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "resource",
+          "boardVersion",
+          "id",
+          "version",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "shape",
+                    "sticky_note",
+                    "frame",
+                    "connector"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2000
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "frame": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localX": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localY": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "center"
+                  ]
+                },
+                "relativeTo": {
+                  "type": "string",
+                  "enum": [
+                    "canvas_center",
+                    "parent_top_left"
+                  ]
+                },
+                "shape": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 7
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "moved",
+                    "failed",
+                    "unknown",
+                    "skipped",
+                    "conflict"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 66
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1000
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "resource",
+          "status",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "miro",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "miro"
+        }
+      }
+    },
+    {
+      "id": "move",
+      "name": "Move selected Miro items",
+      "aliases": [
+        "移动选中的 Miro 对象"
+      ],
+      "description": "Apply only the approved positions. Stop at the first failure. Keep each parent frame. Board collaborators may see changes and receive notifications. Changes are not atomic. Check the board before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "frame": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "fromX": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "fromY": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "frame",
+                "fromX",
+                "fromY",
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "resource",
+          "boardVersion",
+          "moves"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "shape",
+                    "sticky_note",
+                    "frame",
+                    "connector"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2000
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "frame": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localX": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "localY": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "center"
+                  ]
+                },
+                "relativeTo": {
+                  "type": "string",
+                  "enum": [
+                    "canvas_center",
+                    "parent_top_left"
+                  ]
+                },
+                "shape": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 7
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "moved",
+                    "failed",
+                    "unknown",
+                    "skipped",
+                    "conflict"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 66
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1000
+          },
+          "boardVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "resource",
+          "status",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "miro",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "miro"
+        }
+      }
+    }
+  ]
+}

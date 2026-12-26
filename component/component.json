@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "miro",
-  "name": "miro",
+  "name": "Miro",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Browse Miro boards and arrange notes and shapes.",
+  "minAidesVersion": "0.8.3",
+  "description": "Browse Miro boards and arrange sticky notes and shapes within their frames.",
   "license": "MIT",
-  "skills": [
+  "keywords": ["Miro", "whiteboard", "frame", "sticky notes", "layout", "白板", "画框", "便签", "排版"],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "miro",
+      "name": "Miro boards",
+      "entry": "connector/miro.json"
     }
   ]
 }
