@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -145,8 +146,15 @@ try {
   const configuration = { resource: binding.resources[0], frame: '101' }
   await change('bind', { binding: { area, installation, kind: 'widget', entry, enabled: true,
     connector: connector.id, configuration } })
-  const widget = (await catalog()).bindings.find(row => row.kind === 'widget')
+  const dashboard = await catalog()
+  const widget = dashboard.bindings.find(row => row.kind === 'widget')
   const widgetScope = { area, binding: widget.id, version: widget.version, presentationVersion: 4 }
+  const placement = planWidgetPlacement(dashboard, widget, randomUUID().toUpperCase())
+  if (placement) {
+    assert.equal(await api('page', widgetScope, true), 403)
+    const receipt = await api('widgetLayout', placement)
+    checkWidgetPlacement(await catalog(), placement, receipt)
+  }
   const counter = await api('page', widgetScope)
   assert.deepEqual(counter.page, livePage)
   const noCount = await api('invoke', { ...widgetScope, operation: 'count', source: 'count', readOnly: true,
@@ -163,7 +171,7 @@ try {
   assert.equal(final.installations.length, 0)
   assert.equal(final.bindings.length, 0)
   console.log({ id: entry, incompatible, unknownAccount, unconnected, noCount, removedPage, availability: auth.availability,
-    guidance: !!manifest.skills?.length, uninstalled: true })
+    placedWidget: !!placement, guidance: !!manifest.skills?.length, uninstalled: true })
 } finally {
   if (child.exitCode === null && child.signalCode === null && child.pid) {
     child.kill('SIGTERM')
