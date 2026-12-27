@@ -5,6 +5,21 @@
   "emptyState": "@l10n:tile.scope",
   "errorState": "@l10n:tile.error",
   "target": "miro",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:widget.miro.sample.frame", "value": "@l10n:widget.miro.sample.count" },
+        { "title": "@l10n:tile.checked", "value": "@l10n:widget.miro.sample.time" }
+      ]
+    }
+  },
   "configuration": {
     "type": "object",
     "properties": {

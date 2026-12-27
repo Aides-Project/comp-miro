@@ -20,6 +20,8 @@ Open a Miro board, inspect its frames and arrange sticky notes or shapes. Previe
 3. In **Team and board**, choose a board and select **Open board**. Pick a frame, the top level or all frames. Use **Pan** to move the viewport and **Select** to draw a box around items. You can also check individual items under **Objects and connectors**.
 4. If editing is available, request the separate editing grant and enable only the required actions. Choose **Add object** for a new note or shape. Select a single editable item to **Edit text**. Preview a change and choose **Review changes**. Verify the account, board, affected objects and destination. Collaborators may see changes or receive notifications. Approve only the intended change. Check the receipt and refresh before making another change.
 
+In **Edit widgets**, preview the small, medium and large sizes. Medium is the default. The preview uses a sample count of 18 and a fictional check time without contacting Miro.
+
 To add **Miro item count**, choose the same connection as the canvas. Enter the authorized board reference and the digits after # in the **Frame** menu, or use `canvas` for top-level objects. Keep private names out of widget labels. Zero indicates an empty selection only after a complete check. A dash means no value was returned. Open the widget heading to locate the frame, verify the proposed board and choose **Open board**.
 
 ## Examples
@@ -30,7 +32,7 @@ Moves run in sequence. If the third move fails, the first two may already be vis
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation v4, the Miro canvas and service adapter, and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. The [board scopes](https://developers.miro.com/reference/scopes) are available on all plans. You need network access, a Miro account, team approval where required and access to each chosen board. The component makes no purchases.
+Use Aides 0.8.6 or later with presentation v4, the Miro canvas and service adapter, and matching `service:1`, `ecosystemServices:2`, `serviceGroups:1` and `widgetPresentation:1` on the client and workspace host. Upgrade incompatible devices first. The [board scopes](https://developers.miro.com/reference/scopes) are available on all plans. You need network access, a Miro account, team approval where required and access to each chosen board. The component makes no purchases.
 
 If no reviewed sign-in is available, ask the workspace administrator to check registration. A missing editor registration leaves editing unavailable. Never paste a token. If disconnected, check the account and board permissions, reconnect and reselect the resources. For a rate limit, wait the indicated interval. Refresh a partial board after edits settle. Very large boards can exceed the retrieval limit. Review omitted items directly in Miro.
 
@@ -44,7 +46,7 @@ To stop access, disable the relevant actions or remove the board in the Area. Di
 
 ## Development
 
-Use Node.js 24.12 or later. This development build uses `component/connectors/`. Until the [pinned tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) are updated, run local checks with a matching CLI and SDK that support this directory. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. This development build uses `component/connectors/`. Until the [pinned tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) are updated, run local checks with a matching CLI and SDK that support this directory and widget presentation v1. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

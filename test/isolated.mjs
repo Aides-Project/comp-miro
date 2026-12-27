@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'miro')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -83,12 +83,19 @@ try {
   await change('join', membership)
   const entry = 'miro'
   const [installed] = (await catalog()).installations
+  const { widgetPresentation, ...livePage } = JSON.parse(readFileSync(new URL('../component/widgets/miro.json', import.meta.url)))
+  assert.deepEqual(installed.widgetTemplates[entry], { size: livePage.size, widgetPresentation })
   assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
   for (const lang of installed.languages) {
     const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
     for (const group of ['connectors', 'views', 'widgets', 'skills']) {
       for (const item of manifest[group] ?? []) {
         const key = group.slice(0,-1) + '.' + item.id + '.name'
+        assert.equal(installed.locales[lang][key], names[key])
+      }
+    }
+    for (const row of widgetPresentation.sample.rows) {
+      for (const key of Object.values(row).map(ref => ref.slice(6))) {
         assert.equal(installed.locales[lang][key], names[key])
       }
     }
@@ -141,7 +148,7 @@ try {
   const widget = (await catalog()).bindings.find(row => row.kind === 'widget')
   const widgetScope = { area, binding: widget.id, version: widget.version, presentationVersion: 4 }
   const counter = await api('page', widgetScope)
-  assert.deepEqual(counter.page, JSON.parse(readFileSync(new URL('../component/widgets/miro.json',import.meta.url))))
+  assert.deepEqual(counter.page, livePage)
   const noCount = await api('invoke', { ...widgetScope, operation: 'count', source: 'count', readOnly: true,
     input: configuration, requestID: randomUUID(), timeZone: 'UTC', locale: 'zh-Hans' }, true)
   assert.equal(noCount, 403)

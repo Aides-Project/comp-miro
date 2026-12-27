@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Miro item count in three sizes, with medium selected by default. The preview uses offline sample data without reading a board.
+
 ### Changed
 
 - The development build uses the new connector directory. Upgrade the client and workspace host to Aides 0.8.6 or later before installing. Board permissions are unchanged.

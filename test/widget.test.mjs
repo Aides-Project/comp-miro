@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import widget from '../component/widgets/miro.json' with { type: 'json' }
 import boardView from '../component/views/miro.json' with { type: 'json' }
 import connector from '../component/connectors/miro.json' with { type: 'json' }
+import en from '../component/locales/en.json' with { type: 'json' }
+import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children ?? [])])
@@ -11,6 +13,23 @@ const fields = controls.filter(node => node.source)
 const [source] = widget.dataSources
 const count = connector.operations.find(op => op.id === source.operation)
 const samples = fixtures.filter(row => row.caller === 'widget' && row.connector === 'miro')
+
+test('Offline previews show a localized frame count first and a check time in larger sizes', () => {
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(widget.size, 'medium')
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  for (const [locale, frame, checked] of [[en, 'Frame items', 'Last checked'], [zh, '画框内对象数', '上次检查']]) {
+    const rows = sample.rows.map(row => {
+      assert.deepEqual(Object.keys(row).sort(), ['title', 'value'])
+      return [row.title, row.value].map(ref => {
+        assert.match(ref, /^@l10n:/)
+        return locale[ref.slice(6)]
+      })
+    })
+    assert.deepEqual(rows, [[frame, '18'], [checked, '10:45']])
+  }
+})
 
 test('The widget can count but cannot load the board, write, share or schedule reads', () => {
   assert.equal(widget.presentationVersion, 4)
