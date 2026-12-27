@@ -30,7 +30,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更高版本、第 4 版原生展示、Miro 画布和服务适配器。客户端和工作区主机均须支持 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。请先升级不兼容的设备。各套餐均支持[白板权限](https://developers.miro.com/reference/scopes)。需要联网、Miro 账号、各白板访问权及所在团队要求的审批。组件不会发起购买。
+需要 Aides 0.8.6 或更高版本、第 4 版原生展示、Miro 画布和服务适配器。客户端和工作区主机均须支持 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。请先升级不兼容的设备。各套餐均支持[白板权限](https://developers.miro.com/reference/scopes)。需要联网、Miro 账号、各白板访问权及所在团队要求的审批。组件不会发起购买。
 
 若缺少经审核的登录配置，请联系工作区管理员核实注册状态。缺少编辑注册时无法修改。请勿粘贴令牌。连接中断后先核实账号与白板权限，重连并重新选择资源。遇到限流，请等待提示的时间。白板加载不全时，等协作编辑结束后再刷新。较大的白板可能超出读取上限，请到 Miro 核查遗漏内容。
 
@@ -44,7 +44,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。本开发版使用 `component/connectors/`。在[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)升级前，本地检查须使用支持该目录的同一版 CLI 和 SDK。将 AIDES_COMPONENT_CLI 设为该版本 cli/index.mts 的绝对路径。按[英文开发步骤](README.md#development)执行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

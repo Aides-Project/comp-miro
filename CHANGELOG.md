@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- The development build uses the new connector directory. Upgrade the client and workspace host to Aides 0.8.6 or later before installing. Board permissions are unchanged.
+
 ## 1.0.0
 
 ### Added

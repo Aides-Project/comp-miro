@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/miro.json' with { type: 'json' }
 import boardView from '../component/views/miro.json' with { type: 'json' }
-import connector from '../component/connector/miro.json' with { type: 'json' }
+import connector from '../component/connectors/miro.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children ?? [])])

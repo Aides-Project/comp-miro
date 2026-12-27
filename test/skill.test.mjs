@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/miro.json' with { type: 'json' }
+import connector from '../component/connectors/miro.json' with { type: 'json' }
 import en from '../component/locales/en.json' with { type: 'json' }
 import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }

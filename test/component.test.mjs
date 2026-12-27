@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/miro.json' with { type: 'json' }
+import connector from '../component/connectors/miro.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const actions = { board: 'read', count: 'read', create: 'create', edit: 'update', move: 'update' }
@@ -11,8 +11,8 @@ test('A single reviewed host service owns each scoped request', () => {
   assert.equal(manifest.id, 'miro')
   assert.equal(manifest.version, '1.0.0')
   assert.equal(manifest.schemaVersion, 1)
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{ id: 'miro', name: 'Miro boards', entry: 'connector/miro.json' }])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{ id: 'miro', name: 'Miro boards', entry: 'connectors/miro.json' }])
   assert.deepEqual(connector.connections, [{ id: 'miro', origin: 'https://api.miro.com' }])
   assert.deepEqual(connector.resources, [{ id: 'board', type: 'resource' }])
   assert.equal(connector.datasets, undefined)

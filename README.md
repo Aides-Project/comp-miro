@@ -30,7 +30,7 @@ Moves run in sequence. If the third move fails, the first two may already be vis
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation v4, the Miro canvas and service adapter, and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. The [board scopes](https://developers.miro.com/reference/scopes) are available on all plans. You need network access, a Miro account, team approval where required and access to each chosen board. The component makes no purchases.
+Use Aides 0.8.6 or later with presentation v4, the Miro canvas and service adapter, and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. The [board scopes](https://developers.miro.com/reference/scopes) are available on all plans. You need network access, a Miro account, team approval where required and access to each chosen board. The component makes no purchases.
 
 If no reviewed sign-in is available, ask the workspace administrator to check registration. A missing editor registration leaves editing unavailable. Never paste a token. If disconnected, check the account and board permissions, reconnect and reselect the resources. For a rate limit, wait the indicated interval. Refresh a partial board after edits settle. Very large boards can exceed the retrieval limit. Review omitted items directly in Miro.
 
@@ -44,7 +44,7 @@ To stop access, disable the relevant actions or remove the board in the Area. Di
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. This development build uses `component/connectors/`. Until the [pinned tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) are updated, run local checks with a matching CLI and SDK that support this directory. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
